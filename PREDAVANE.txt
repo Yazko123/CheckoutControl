@@ -1,7 +1,7 @@
 Имена и клас: Яъзкан, 12г
-GitHub хранилище (URL):
+GitHub хранилище (URL):https://github.com/Yazko123/CheckoutControl.git
 Pull Request (URL):
-Име на branch:
+Име на branch: feature/checkout-tests
 Брой успешни тестови случая:
 Брой неуспешни тестови случая:
-Кратко описание на поправената грешка:
+Кратко описание на поправената грешка:return amount >= 100m; добавих понеже да брои и 100м

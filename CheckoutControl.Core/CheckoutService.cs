@@ -10,7 +10,7 @@ public class CheckoutService
     }
 
     // Доставката е безплатна при сума ПОНЕ 100 евро.
-    // Поправена е умишлената логическа грешка.
+    // В метода е оставена една умишлена логическа грешка.
     public bool IsFreeDelivery(decimal amount)
     {
         if (amount < 0m)
@@ -32,7 +32,8 @@ public class CheckoutService
             return amount;
 
         decimal discount = _discountService.GetDiscount(promoCode);
-
         return amount - discount;
     }
+
+  
 }
