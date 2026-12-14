@@ -1,0 +1,13 @@
+# Visual Studio / .NET
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+TestResults/
+packages/
+*.trx
+# Coverage is NOT part of this test
+coverage/
+*.coverage
+*.coveragexml
