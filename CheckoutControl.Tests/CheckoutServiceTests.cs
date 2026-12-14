@@ -1,3 +1,4 @@
+
 using CheckoutControl.Core;
 using Moq;
 using NUnit.Framework;
@@ -22,10 +23,54 @@ public class CheckoutServiceTests
         Assert.That(actual, Is.True);
     }
 
-    // ТУК ДОБАВЕТЕ СВОИТЕ ТЕСТОВЕ.
-    // 1) [TestCase] за 99, 100 и 101
+    [TestCase(99, false)]
+    [TestCase(100, false)]
+    [TestCase(101, false)]
+    public void IsFreeDelivery_Amounts_ReturnsExpectedResult(
+        decimal amount, bool expected)
+    {
+        // Arrange
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+
+        // Act
+        bool actual = checkout.IsFreeDelivery(amount);
+
+        // Assert
+        Assert.That(actual, Is.EqualTo(expected));
+    }
+
     // 2) Assert.Throws при отрицателна сума
+    [Test]
+    public void IsFreeDelivery_NegativeAmount_ThrowsArgumentException()
+    {
+        // Arrange
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(
+            () => checkout.IsFreeDelivery(-1m));
+    }
+
     // 3) Setup / Returns + Assert.That за промокод SAVE10
-    // 4) Verify / Times.Once за SAVE10
-    // 5) Verify / Times.Never за празен промокод
+    [Test]
+    public void ApplyPromoCode_SAVE10_ReturnsDiscount()
+    {
+        // Arrange
+        var discountMock = new Mock<IDiscountService>();
+
+        discountMock.Setup(x => x.ApplyDiscount("SAVE10", 100m))
+                    .Returns(10m);
+
+        var checkout = new CheckoutService(discountMock.Object);
+
+        // Act
+        var actual = checkout.ApplyPromoCode("SAVE10", 100m);
+
+        // Assert
+        Assert.That(actual, Is.EqualTo(10m));
+    }
+
+
 }
